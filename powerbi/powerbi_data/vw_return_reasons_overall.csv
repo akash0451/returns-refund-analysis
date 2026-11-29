@@ -1,0 +1,9 @@
+return_reason,return_events,units_returned,total_refund_amount,share_pct
+Size/Fit,298,391,34201.83,22.42
+Defective,253,333,57979.18,19.04
+Not as Described,232,303,41583.99,17.46
+Changed Mind,217,276,30312.14,16.33
+Wrong Item,138,190,20001.17,10.38
+Damaged in Transit,119,156,16278.69,8.95
+Late Delivery,62,74,8084.45,4.67
+Unknown,10,12,1367.27,0.75

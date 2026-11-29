@@ -1,0 +1,54 @@
+category,return_reason,return_events,units_returned,total_refund_amount,reason_rank
+Accessories,Changed Mind,28,36,1682.82,1
+Accessories,Wrong Item,27,32,1618.03,2
+Accessories,Not as Described,24,33,1415.59,3
+Accessories,Defective,21,30,1448.85,4
+Accessories,Size/Fit,20,34,1720.24,5
+Accessories,Damaged in Transit,11,15,684.64,6
+Accessories,Late Delivery,8,9,500.51,7
+Apparel & Footwear,Size/Fit,206,264,22428.41,1
+Apparel & Footwear,Changed Mind,74,92,7523.79,2
+Apparel & Footwear,Not as Described,58,81,6553.49,3
+Apparel & Footwear,Defective,46,51,4478.39,4
+Apparel & Footwear,Wrong Item,24,35,2765.95,5
+Apparel & Footwear,Damaged in Transit,11,12,952.18,6
+Apparel & Footwear,Late Delivery,9,11,1040.97,7
+Apparel & Footwear,Unknown,5,5,403.95,8
+Beauty & Personal Care,Changed Mind,29,37,1421.61,1
+Beauty & Personal Care,Not as Described,24,31,1603.34,2
+Beauty & Personal Care,Defective,17,20,1097.6,3
+Beauty & Personal Care,Wrong Item,16,18,1153.75,4
+Beauty & Personal Care,Damaged in Transit,12,16,720.54,5
+Beauty & Personal Care,Late Delivery,7,12,542.83,6
+Beauty & Personal Care,Size/Fit,5,8,314.82,7
+Beauty & Personal Care,Unknown,1,1,22.99,8
+Books & Stationery,Damaged in Transit,21,28,968.4,1
+Books & Stationery,Wrong Item,16,26,987.56,2
+Books & Stationery,Late Delivery,6,7,246.66,3
+Books & Stationery,Not as Described,6,6,153.89,3
+Books & Stationery,Defective,3,5,194.28,4
+Books & Stationery,Changed Mind,2,5,145.96,5
+Books & Stationery,Unknown,1,1,23.37,6
+Electronics,Defective,108,151,42934.62,1
+Electronics,Not as Described,62,84,24571.65,2
+Electronics,Changed Mind,31,40,12202.6,3
+Electronics,Wrong Item,25,34,9403.88,4
+Electronics,Damaged in Transit,20,25,6729.27,5
+Electronics,Late Delivery,13,13,3569.6,6
+Electronics,Size/Fit,5,7,1583.93,7
+Electronics,Unknown,2,2,496.98,8
+Home & Kitchen,Defective,31,41,3661.95,1
+Home & Kitchen,Not as Described,31,35,3695.95,1
+Home & Kitchen,Damaged in Transit,29,39,3843.19,2
+Home & Kitchen,Changed Mind,27,35,3622.94,3
+Home & Kitchen,Wrong Item,13,18,1709.97,4
+Home & Kitchen,Late Delivery,10,12,1079.03,5
+Home & Kitchen,Size/Fit,5,7,384.08,6
+Sports & Outdoors,Size/Fit,57,71,7770.35,1
+Sports & Outdoors,Defective,27,35,4163.49,2
+Sports & Outdoors,Not as Described,27,33,3590.08,2
+Sports & Outdoors,Changed Mind,26,31,3712.42,3
+Sports & Outdoors,Wrong Item,17,27,2362.03,4
+Sports & Outdoors,Damaged in Transit,15,21,2380.47,5
+Sports & Outdoors,Late Delivery,9,10,1104.85,6
+Sports & Outdoors,Unknown,1,3,419.98,7
