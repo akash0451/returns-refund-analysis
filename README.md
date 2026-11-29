@@ -94,7 +94,14 @@ python python/load_to_oracle.py --mode oracle --dsn localhost:1521/XEPDB1 --user
 ```
 Or execute `sql/01_ddl.sql`, load via `sqlldr` using `sql/ctl/*.ctl`, then run `sql/04_views.sql`, `sql/03_queries_return_rate.sql`, and `sql/05_validation_queries.sql`.
 
-### 5. Build Power BI Dashboard
+### 5. Launch Interactive Web Dashboard (FastAPI)
+```bash
+python webapp/app.py
+# Or on Windows double-click: run_dashboard.bat
+```
+Open **http://127.0.0.1:8000** in your browser for interactive Category/Reason/Channel/Month slicers, Category → Product drill-down, SVG monthly trend charts, Product Risk Explorer, and the Data Quality & Orphan Audit tab.
+
+### 6. Build Power BI Dashboard
 Follow [`powerbi/dashboard_build_guide.md`](powerbi/dashboard_build_guide.md) using the CSVs in `powerbi/powerbi_data/` and DAX measures in [`powerbi/dax_measures.md`](powerbi/dax_measures.md).
 
 ---
