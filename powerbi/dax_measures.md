@@ -61,11 +61,13 @@ CALCULATE (
     FACT_RETURNS[is_orphan] = 0
 )
 ```
+*(Format as Indian Rupee `₹#,##0.00`.)*
 
 ```dax
 Avg Refund =
 DIVIDE ( [Total Refund Amount], [Return Events], 0 )
 ```
+*(Format as Indian Rupee `₹#,##0.00`.)*
 
 ```dax
 Refund % of Revenue =

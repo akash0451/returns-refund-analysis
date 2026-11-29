@@ -6,13 +6,13 @@ An end-to-end, industry-grade analytics and data engineering portfolio project u
 
 ## Project Overview
 
-Product returns erode retail margins through direct refund payouts, reverse logistics, and inventory write-downs. On a realistic 2-year dataset (**5,000 orders · 11,471 order lines · 19,094 units sold · \$1,964,395.21 gross revenue**), this project builds an auditable ETL pipeline, relational Star Schema warehouse, automated test suite, and Power BI reporting layer to uncover return drivers and close reconciliation leaks.
+Product returns erode retail margins through direct refund payouts, reverse logistics, and inventory write-downs. On a realistic 2-year dataset (**5,000 orders · 11,471 order lines · 19,094 units sold · ₹16,69,73,998.65 gross revenue**), this project builds an auditable ETL pipeline, relational Star Schema warehouse, automated test suite, and Power BI reporting layer to uncover return drivers and close reconciliation leaks.
 
 ### Headline Findings
-- **Overall Unit Return Rate:** **9.09%** (`1,735` effective units returned / `19,094` sold) across **1,329** matched return events (**\$209,808.72** refunded; **10.68%** of gross revenue).
-- **Volume vs. Dollar Concentration:** **Apparel & Footwear** leads return rate at **17.18%** (driven by `Size/Fit`), while **Electronics** drives **48.4% of total refund dollars (\$101,492.53)** (driven by `Defective` and `Not as Described`).
-- **Top Risk SKU:** *Running Mesh Sneakers (`PROD-003`)* hits a **27.42%** return rate; *HD Webcam with Ring Light (`PROD-014`)* leads refund leakage at **\$27,516.19**.
-- **Edge-Case & Fraud Control:** Deduplicated **18** duplicate rows, quarantined **34 orphan returns** (**\$4,123.16** exposure), and capped **16 over-return rows** without double-counting repeated returns.
+- **Overall Unit Return Rate:** **9.09%** (`1,735` effective units returned / `19,094` sold) across **1,329** matched return events (**₹1,78,33,780.26** refunded; **10.68%** of gross revenue).
+- **Volume vs. Value Concentration:** **Apparel & Footwear** leads return rate at **17.18%** (driven by `Size/Fit`), while **Electronics** drives **48.4% of total refund value (₹86,26,874.24)** (driven by `Defective` and `Not as Described`).
+- **Top Risk SKU:** *Running Mesh Sneakers (`PROD-003`)* hits a **27.42%** return rate; *HD Webcam with Ring Light (`PROD-014`)* leads refund leakage at **₹23,38,878.35**.
+- **Edge-Case & Fraud Control:** Deduplicated **18** duplicate rows, quarantined **34 orphan returns** (**₹3,50,468.60** exposure), and capped **16 over-return rows** without double-counting repeated returns.
 
 ---
 

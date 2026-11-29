@@ -159,8 +159,8 @@ def run_quality_checks(
                 f"- **Total Units Sold:** {metrics['total_units_sold']:,}",
                 f"- **Effective Units Returned (Matched):** {metrics['total_units_returned_effective']:,}",
                 f"- **Overall Unit Return Rate:** {metrics['overall_return_rate_pct']}%",
-                f"- **Matched Refund Value (Cleaned):** ${metrics['total_clean_refund_matched']:,.2f}",
-                f"- **Orphan Refund Exposure (Quarantined):** ${metrics['total_clean_refund_orphan']:,.2f}",
+                f"- **Matched Refund Value (Cleaned):** ₹{metrics['total_clean_refund_matched']:,.2f}",
+                f"- **Orphan Refund Exposure (Quarantined):** ₹{metrics['total_clean_refund_orphan']:,.2f}",
                 "",
             ]
         )

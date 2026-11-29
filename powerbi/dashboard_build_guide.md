@@ -17,7 +17,7 @@ Step-by-step guide to build the interactive **Product Returns & Refund Analysis*
 4. Verify column types in Power Query:
    - `DIM_DATE[full_date]` → **Date** (mark `DIM_DATE` as a **Date Table** via *Table Tools → Mark as date table* using `full_date`)
    - `DIM_DATE[date_key]`, `FACT_ORDER_ITEMS[order_date_key]`, `FACT_RETURNS[return_date_key]` → **Whole Number**
-   - `FACT_ORDER_ITEMS[line_total]`, `FACT_RETURNS[clean_refund_amount]` → **Fixed Decimal Number (Currency)**
+   - `FACT_ORDER_ITEMS[line_total]`, `FACT_RETURNS[clean_refund_amount]` → **Fixed Decimal Number (Currency ₹ INR)**
    - `FACT_ORDER_ITEMS[quantity]`, `FACT_RETURNS[effective_return_qty]` → **Whole Number**
 
 ---
@@ -47,7 +47,7 @@ Create a dedicated `_Measures` table (**Home → Enter Data → `_Measures`**) a
 ### Page 1: Executive Return KPIs & Category Drivers
 - **Top KPI Cards (Row 1):**
   1. `Return Rate %` (Expected baseline: **9.09%**)
-  2. `Total Refund Amount` (Expected matched: **\$209,808.72**)
+  2. `Total Refund Amount` (Expected matched: **₹1,78,33,780.26**)
   3. `Units Returned` (Expected: **1,735** out of **19,094** `Units Sold`)
   4. `Top Return Reason` (Expected: **Size/Fit**)
   5. `Avg Refund` + `Orphan Returns Count` (Expected orphan count: **34**)
@@ -78,7 +78,7 @@ Create a dedicated `_Measures` table (**Home → Enter Data → `_Measures`**) a
 - **Matrix Visual:** `DIM_PRODUCT[category]` → `DIM_PRODUCT[product_name]` with `[Units Sold]`, `[Units Returned]`, `[Return Rate %]`, `[Total Refund Amount]`, `[Refund % of Revenue]` (conditional formatting background scale on `Return Rate %`).
 - **Orphan Returns KPI Card & Audit Table:**
   - Card 1: `[Orphan Returns Count]` (**34**)
-  - Card 2: `[Orphan Refund Exposure]` (**\$4,123.16**)
+  - Card 2: `[Orphan Refund Exposure]` (**₹3,50,468.60**)
   - Table Visual (filtered to `FACT_RETURNS[is_orphan] = 1`): `return_id`, `order_id`, `product_id`, `orphan_type`, `clean_refund_amount`, `refund_status`, `dq_flag`.
 
 ---

@@ -88,7 +88,7 @@ ORDER BY return_rate_pct DESC, total_refund_amount DESC
 FETCH FIRST 5 ROWS ONLY;
 
 -- ----------------------------------------------------------------------------
--- Q3B. Top 5 Products by Refund Value ($)
+-- Q3B. Top 5 Products by Refund Value (INR / ₹)
 -- ----------------------------------------------------------------------------
 SELECT
     product_id,

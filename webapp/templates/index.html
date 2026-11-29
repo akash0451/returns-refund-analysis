@@ -312,7 +312,7 @@
       <div class="card" style="margin-bottom: 18px;">
         <div class="card-header">
           <h2 class="card-title">Monthly Return Rate (%) &amp; Refund Trend</h2>
-          <span class="card-hint">Bars = Refund ($) &bull; Line = Return Rate (%)</span>
+          <span class="card-hint">Bars = Refund (₹) &bull; Line = Return Rate (%)</span>
         </div>
         <div class="svg-box" id="monthlyChart"></div>
       </div>
@@ -328,14 +328,14 @@
 
         <div class="card">
           <div class="card-header">
-            <h2 class="card-title">Top 5 Products by Refund Exposure ($) &amp; Channel Split</h2>
+            <h2 class="card-title">Top 5 Products by Refund Exposure (₹) &amp; Channel Split</h2>
             <span class="card-hint">Highest revenue leakage SKUs</span>
           </div>
           <div class="bar-list" id="topRefundBars" style="margin-bottom: 18px;"></div>
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Channel</th><th class="num">Sold</th><th class="num">Returned</th><th class="num">Rate %</th><th class="num">Refund ($)</th></tr>
+                <tr><th>Channel</th><th class="num">Sold</th><th class="num">Returned</th><th class="num">Rate %</th><th class="num">Refund (₹)</th></tr>
               </thead>
               <tbody id="channelTable"></tbody>
             </table>
@@ -362,8 +362,8 @@
                 <th class="num">Sold</th>
                 <th class="num">Returned</th>
                 <th class="num">Return Rate</th>
-                <th class="num">Gross Rev ($)</th>
-                <th class="num">Refund ($)</th>
+                <th class="num">Gross Rev (₹)</th>
+                <th class="num">Refund (₹)</th>
               </tr>
             </thead>
             <tbody id="allProductsBody"></tbody>
@@ -420,7 +420,7 @@
                 <th>Return Date</th>
                 <th>Reason</th>
                 <th>Orphan Type</th>
-                <th class="num">Refund ($)</th>
+                <th class="num">Refund (₹)</th>
                 <th>Status</th>
               </tr>
             </thead>
@@ -435,8 +435,14 @@
     let allProductsCache = [];
     let filtersInitialized = false;
 
-    const fmtNum = (n) => Number(n || 0).toLocaleString("en-US");
-    const fmtUsd = (n) => "$" + Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmtNum = (n) => Number(n || 0).toLocaleString("en-IN");
+    const fmtInr = (n) => "₹" + Number(n || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmtInrShort = (n) => {
+      const v = Number(n || 0);
+      if (v >= 10000000) return "₹" + (v / 10000000).toFixed(2) + " Cr";
+      if (v >= 100000) return "₹" + (v / 100000).toFixed(2) + " L";
+      return "₹" + v.toLocaleString("en-IN", { maximumFractionDigits: 0 });
+    };
 
     function riskBadge(rate) {
       if (rate >= 15) return `<span class="badge badge-high">${rate.toFixed(2)}%</span>`;
@@ -515,12 +521,12 @@
         </div>
         <div class="kpi-card warn">
           <div class="kpi-label">Total Refund Amount</div>
-          <div class="kpi-val">${fmtUsd(k.total_refund)}</div>
-          <div class="kpi-sub">${k.refund_pct_rev.toFixed(2)}% of ${fmtUsd(k.gross_revenue)} rev</div>
+          <div class="kpi-val">${fmtInr(k.total_refund)}</div>
+          <div class="kpi-sub">${k.refund_pct_rev.toFixed(2)}% of ${fmtInrShort(k.gross_revenue)} rev</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Avg Refund / Event</div>
-          <div class="kpi-val">${fmtUsd(k.avg_refund)}</div>
+          <div class="kpi-val">${fmtInr(k.avg_refund)}</div>
           <div class="kpi-sub">${fmtNum(k.return_events)} matched return events</div>
         </div>
         <div class="kpi-card ok">
@@ -531,7 +537,7 @@
         <div class="kpi-card danger">
           <div class="kpi-label">Orphan Returns</div>
           <div class="kpi-val">${fmtNum(k.orphan_count)}</div>
-          <div class="kpi-sub">Quarantined (${fmtUsd(k.orphan_refund_exposure)})</div>
+          <div class="kpi-sub">Quarantined (${fmtInr(k.orphan_refund_exposure)})</div>
         </div>
       `;
 
@@ -544,7 +550,7 @@
           <div class="bar-row" onclick="drillCategory('${c.category.replace(/'/g, "\\'")}')">
             <div class="bar-meta">
               <span class="bar-name">${c.category} (${fmtNum(c.units_returned)} / ${fmtNum(c.units_sold)})</span>
-              <span class="bar-stat">${c.return_rate_pct.toFixed(2)}% &bull; ${fmtUsd(c.total_refund)}</span>
+              <span class="bar-stat">${c.return_rate_pct.toFixed(2)}% &bull; ${fmtInr(c.total_refund)}</span>
             </div>
             <div class="bar-track"><div class="bar-fill" style="width:${w}%;background:${color}"></div></div>
           </div>`;
@@ -559,7 +565,7 @@
           <div class="bar-row" onclick="filterReason('${r.return_reason.replace(/'/g, "\\'")}')">
             <div class="bar-meta">
               <span class="bar-name">${r.return_reason} <span style="color:#64748b;font-weight:400">(${r.reason_category})</span></span>
-              <span class="bar-stat">${r.return_events} (${r.share_pct}%) &bull; ${fmtUsd(r.total_refund)}</span>
+              <span class="bar-stat">${r.return_events} (${r.share_pct}%) &bull; ${fmtInr(r.total_refund)}</span>
             </div>
             <div class="bar-track"><div class="bar-fill" style="width:${w}%;background:${color}"></div></div>
           </div>`;
@@ -582,7 +588,7 @@
         <div class="bar-row">
           <div class="bar-meta">
             <span class="bar-name">${p.product_name}</span>
-            <span class="bar-stat">${fmtUsd(p.total_refund)} (${p.return_rate_pct.toFixed(1)}%)</span>
+            <span class="bar-stat">${fmtInr(p.total_refund)} (${p.return_rate_pct.toFixed(1)}%)</span>
           </div>
           <div class="bar-track"><div class="bar-fill" style="width:${(p.total_refund / maxRf * 100).toFixed(1)}%;background:#1d4ed8"></div></div>
         </div>`).join("");
@@ -594,7 +600,7 @@
           <td class="num">${fmtNum(ch.units_sold)}</td>
           <td class="num">${fmtNum(ch.units_returned)}</td>
           <td class="num">${riskBadge(ch.return_rate_pct)}</td>
-          <td class="num">${fmtUsd(ch.total_refund)}</td>
+          <td class="num">${fmtInr(ch.total_refund)}</td>
         </tr>`).join("");
 
       renderMonthlySvg(d.monthly.filter(m => m.units_sold > 0));
@@ -628,15 +634,15 @@
           <td class="num">${fmtNum(p.units_sold)}</td>
           <td class="num">${fmtNum(p.units_returned)}</td>
           <td class="num">${riskBadge(p.return_rate_pct)}</td>
-          <td class="num">${fmtUsd(p.gross_revenue)}</td>
-          <td class="num">${fmtUsd(p.total_refund)}</td>
+          <td class="num">${fmtInr(p.gross_revenue)}</td>
+          <td class="num">${fmtInr(p.total_refund)}</td>
         </tr>`).join("");
     }
 
     function renderMonthlySvg(rows) {
       const box = document.getElementById("monthlyChart");
       if (!rows.length) { box.innerHTML = "<p>No monthly data in selected range.</p>"; return; }
-      const W = 980, H = 260, padL = 56, padR = 56, padT = 20, padB = 46;
+      const W = 980, H = 260, padL = 74, padR = 56, padT = 20, padB = 46;
       const plotW = W - padL - padR, plotH = H - padT - padB;
       const maxRef = Math.max(...rows.map(r => r.total_refund), 100);
       const maxRate = Math.max(...rows.map(r => r.return_rate_pct), 5);
@@ -651,7 +657,7 @@
         const cx = padL + i * step + step / 2;
         const bh = (r.total_refund / maxRef) * plotH;
         const by = padT + plotH - bh;
-        bars += `<rect x="${(cx - barW / 2).toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="#93c5fd"><title>${r.year_month}: ${fmtUsd(r.total_refund)} | Rate ${r.return_rate_pct}%</title></rect>`;
+        bars += `<rect x="${(cx - barW / 2).toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="#93c5fd"><title>${r.year_month}: ${fmtInr(r.total_refund)} | Rate ${r.return_rate_pct}%</title></rect>`;
 
         const ly = padT + plotH - (r.return_rate_pct / (maxRate * 1.15)) * plotH;
         pts.push([cx, ly, r]);
@@ -667,8 +673,8 @@
       box.innerHTML = `
         <svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:640px;height:auto;">
           <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#cbd5e1" />
-          <text x="${padL - 8}" y="${padT + 10}" text-anchor="end" font-size="10" fill="#2563eb">${fmtUsd(maxRef)}</text>
-          <text x="${padL - 8}" y="${padT + plotH}" text-anchor="end" font-size="10" fill="#64748b">$0</text>
+          <text x="${padL - 8}" y="${padT + 10}" text-anchor="end" font-size="10" fill="#2563eb">${fmtInrShort(maxRef)}</text>
+          <text x="${padL - 8}" y="${padT + plotH}" text-anchor="end" font-size="10" fill="#64748b">₹0</text>
           <text x="${W - padR + 8}" y="${padT + 10}" text-anchor="start" font-size="10" fill="#dc2626">${(maxRate * 1.15).toFixed(1)}%</text>
           <text x="${W - padR + 8}" y="${padT + plotH}" text-anchor="start" font-size="10" fill="#64748b">0%</text>
           ${bars}
@@ -685,7 +691,7 @@
 
       document.getElementById("dqKpiGrid").innerHTML = `
         <div class="kpi-card"><div class="kpi-label">Raw Return Rows</div><div class="kpi-val">${fmtNum(s.raw_returns_rows)}</div><div class="kpi-sub">-${s.exact_duplicates_removed} exact duplicates removed</div></div>
-        <div class="kpi-card ok"><div class="kpi-label">Matched Returns</div><div class="kpi-val">${fmtNum(s.matched_returns_rows)}</div><div class="kpi-sub">${fmtUsd(s.total_clean_refund_matched)} cleaned refunds</div></div>
+        <div class="kpi-card ok"><div class="kpi-label">Matched Returns</div><div class="kpi-val">${fmtNum(s.matched_returns_rows)}</div><div class="kpi-sub">${fmtInr(s.total_clean_refund_matched)} cleaned refunds</div></div>
         <div class="kpi-card danger"><div class="kpi-label">Orphan Returns</div><div class="kpi-val">${fmtNum(s.orphan_returns_rows)}</div><div class="kpi-sub">${s.orphan_missing_order} missing order + ${s.orphan_order_product_mismatch} mismatch</div></div>
         <div class="kpi-card warn"><div class="kpi-label">Over-Returns Capped</div><div class="kpi-val">${fmtNum(s.over_return_rows_capped)}</div><div class="kpi-sub">${fmtNum(s.repeated_return_rows)} repeated &bull; ${fmtNum(s.partial_return_rows)} partial</div></div>
       `;
@@ -720,7 +726,7 @@
           <td>${o.return_date}</td>
           <td>${o.return_reason}</td>
           <td><span class="badge badge-high">${o.orphan_type}</span></td>
-          <td class="num">${fmtUsd(o.clean_refund_amount)}</td>
+          <td class="num">${fmtInr(o.clean_refund_amount)}</td>
           <td><span class="badge badge-info">${o.refund_status}</span></td>
         </tr>`).join("");
     }

@@ -9,7 +9,7 @@
 - **Show:** `README.md` and `docs/er_diagram.png`.
 - **Narration:**
   > "Hi, I'm [Name]. Today I'm walking through an end-to-end Retail & E-Commerce **Product Returns and Refund Analysis** project built with Python, Oracle SQL, and Power BI.
-  > On ~5,000 orders and 19,094 units sold, returns are eroding over \$209K in revenue—about 10.7% of gross sales. Rather than treating raw return logs as clean, I designed this pipeline to catch real-world billing and data-engineering edge cases before visualizing KPIs."
+  > On ~5,000 orders and 19,094 units sold, returns are eroding over ₹1.78 Crore in revenue—about 10.7% of gross sales. Rather than treating raw return logs as clean, I designed this pipeline to catch real-world billing and data-engineering edge cases before visualizing KPIs."
 
 ### [0:40 – 1:45] 2. Python ETL, Edge Cases & Automated Tests
 - **Show:** `python/clean_and_merge.py`, `docs/03_data_quality_report.md`, and terminal output of `pytest`.
@@ -26,5 +26,5 @@
 ### [2:45 – 3:50] 4. Power BI Dashboard & Business Recommendations
 - **Show:** `powerbi/dashboard_build_guide.md` / Power BI Desktop report + `docs/04_insights_summary.md`.
 - **Narration:**
-  > "In Power BI, the conformed Star Schema powers executive KPIs—**9.09%** Return Rate, **\$209.8K** in refunds, **1,735** returned units, and **Size/Fit** as the top reason—plus Category-to-Product drill-down and an Orphan Audit page.
-  > Two strategic takeaways stand out: first, **Apparel & Footwear** leads unit return rate at **17.18%** (led by Running Mesh Sneakers at 27.42% due to Size/Fit), while **Electronics** drives **48.4% of total refund dollars (\$101.5K)** due to defects and high ticket prices. Second, enforcing RMA validation against ordered quantity immediately blocks \$4.1K in orphan exposure and prevents over-returns. Thank you!"
+  > "In Power BI, the conformed Star Schema powers executive KPIs—**9.09%** Return Rate, **₹1.78 Cr** in refunds, **1,735** returned units, and **Size/Fit** as the top reason—plus Category-to-Product drill-down and an Orphan Audit page.
+  > Two strategic takeaways stand out: first, **Apparel & Footwear** leads unit return rate at **17.18%** (led by Running Mesh Sneakers at 27.42% due to Size/Fit), while **Electronics** drives **48.4% of total refund value (₹86.27 Lakh)** due to defects and high ticket prices. Second, enforcing RMA validation against ordered quantity immediately blocks ₹3.50 Lakh in orphan exposure and prevents over-returns. Thank you!"
